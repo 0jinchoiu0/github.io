@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺灣高鐵 - 線上訂票系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            🚆 虛擬特快車訂票
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="#">首頁</a></li>
+            <li><a href="#">時刻表查詢</a></li>
+            <li><a href="#">訂位記錄</a></li>
+            <li><a href="#">登入 / 註冊</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <div class="booking-card">
+            <h2>個人單程訂票</h2>
+            <form id="bookingForm">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="origin">出發站</label>
+                        <select id="origin" required>
+                            <option value="">請選擇</option>
+                            <option value="TPE">台北</option>
+                            <option value="TYN">桃園</option>
+                            <option value="HSZ">新竹</option>
+                            <option value="TXG">台中</option>
+                            <option value="CYI">嘉義</option>
+                            <option value="TNN">台南</option>
+                            <option value="KHH">左營</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">到達站</label>
+                        <select id="destination" required>
+                            <option value="">請選擇</option>
+                            <option value="TPE">台北</option>
+                            <option value="TYN">桃園</option>
+                            <option value="HSZ">新竹</option>
+                            <option value="TXG">台中</option>
+                            <option value="CYI">嘉義</option>
+                            <option value="TNN">台南</option>
+                            <option value="KHH">左營</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width" style="align-items: center;">
+                        <button type="button" class="swap-btn" id="swapBtn" title="起迄站互換">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 3 21 3 21 8"></polyline>
+                                <line x1="4" y1="22" x2="21" y2="3"></line>
+                                <polyline points="21 16 21 21 16 21"></polyline>
+                                <line x1="21" y1="21" x2="4" y2="4"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">出發日期</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">出發時間</label>
+                        <input type="time" id="time" value="12:00" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="passengers">乘車人數 (全票)</label>
+                        <input type="number" id="passengers" min="1" max="10" value="1" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn full-width">立即查詢座位</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2024 虛擬特快車系統 Demo. 本網頁僅供程式開發學習與作業展示使用，無真實訂票功能。
+    </footer>
+
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <h3>系統訊息</h3>
+            <p id="modalMessage">這裡會顯示訊息內容</p>
+            <button class="modal-btn" id="closeModalBtn">確認</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
